@@ -138,8 +138,7 @@
         "lon": 37.6174943,
         "country": "RU",
         "state": "Moscow"
-
-
+        
         "name": "London",
         "lat": 51.5073219,
         "lon": -0.1276474,
@@ -188,12 +187,12 @@
             const productEl = document.createElement('div');
             productEl.classList.add('product');
             productEl.innerHTML = `
-                                                              <img class="product__image" src="${product.image}" alt="${product.title}">
-                                                              <h3 class="product__title">${product.title}</h3>
-                                                              <p class="product__price">${product.price}</p>
-                                                              <p><button disabled class="product__button_minus">-</button> <span class="product__count">1</span> <button
-                                                      class="product__button_plus">+</button></p>
-                                                          `;
+            <img class="product__image" src="${product.image}" alt="${product.title}">
+            <h3 class="product__title">${product.title}</h3>
+            <p class="product__price">${product.price}</p>
+            <p><button disabled class="product__button_minus">-</button> <span class="product__count">1</span> <button
+            class="product__button_plus">+</button></p>
+            `;
             productsEl.appendChild(productEl);
           });
         });
