@@ -39,11 +39,16 @@
       }
 
       .creat_box,
+      .city_box,
       .item_task,
       form {
         border: 1px solid grey;
         padding: 7px;
         border-radius: 12px;
+      }
+
+      .city_box {
+        background-color: aquamarine;
       }
 
       .box {
@@ -91,6 +96,15 @@
       </div>
 
       <div class="box_test">
+        <div class="city_box">
+          <h2>Координаты Москвы</h2>
+          <p class="name_text" />
+          <p class="state_text" />
+          <p class="country_text" />
+          <p class="lat_text" />
+          <p class="lon_text" />
+        </div>
+
         <div class="item_task">
           <h2 id="title">Привет Мир</h2>
           <p class="text">Это параграф 1</p>
@@ -118,7 +132,54 @@
 
     <div class="products"></div>
 
+    <!-- 
+        "name": "Moscow",
+        "lat": 55.7504461,
+        "lon": 37.6174943,
+        "country": "RU",
+        "state": "Moscow"
+
+
+        "name": "London",
+        "lat": 51.5073219,
+        "lon": -0.1276474,
+        "country": "GB",
+        "state": "England"
+  -->
+
     <script>
+      window.__CONFIG__ = {
+        VITE_API_KEY: '%VITE_API_KEY%',
+      };
+
+      const lat = 55.7504461;
+      const lon = 37.6174943;
+      const city = 'Moscow';
+      const state = 'Moscow';
+      const country = 'RU';
+
+      fetch(
+        // `https://api.openweathermap.org/data/4.0/onecall/current?lat=${lat}&lon=${lon}&appid=${window.__CONFIG__.VITE_API_KEY}`,
+        `http://api.openweathermap.org/geo/1.0/direct?q=${city},${state},${country}&appid=${window.__CONFIG__.VITE_API_KEY}`,
+      )
+        .then((response) => response.json())
+        .then((data) => {
+          const name_textEl = document.querySelector('.name_text');
+          const state_textEl = document.querySelector('.state_text');
+          const country_textEl = document.querySelector('.country_text');
+
+          const lat_textEl = document.querySelector('.lat_text');
+          const lon_textEl = document.querySelector('.lon_text');
+
+          name_textEl.textContent = `Широта - ${data[0].name}`;
+          state_textEl.textContent = `Широта - ${data[0].state}`;
+          country_textEl.textContent = `Широта - ${data[0].country}`;
+
+          lat_textEl.textContent = `Широта - ${data[0].lat}`;
+          lon_textEl.textContent = `Долгота - ${data[0].lon}`;
+          console.log(data);
+        });
+
       fetch('https://fakestoreapi.com/products')
         .then((response) => response.json())
         .then((data) => {
@@ -127,12 +188,12 @@
             const productEl = document.createElement('div');
             productEl.classList.add('product');
             productEl.innerHTML = `
-                        <img class="product__image" src="${product.image}" alt="${product.title}">
-                        <h3 class="product__title">${product.title}</h3>
-                        <p class="product__price">${product.price}</p>
-                        <p><button disabled class="product__button_minus">-</button> <span class="product__count">1</span> <button
-                class="product__button_plus">+</button></p>
-                    `;
+                                                              <img class="product__image" src="${product.image}" alt="${product.title}">
+                                                              <h3 class="product__title">${product.title}</h3>
+                                                              <p class="product__price">${product.price}</p>
+                                                              <p><button disabled class="product__button_minus">-</button> <span class="product__count">1</span> <button
+                                                      class="product__button_plus">+</button></p>
+                                                          `;
             productsEl.appendChild(productEl);
           });
         });
