@@ -176,7 +176,20 @@
 
           lat_textEl.textContent = `Широта - ${data[0].lat}`;
           lon_textEl.textContent = `Долгота - ${data[0].lon}`;
+        })
+        .catch((error) => {
+          console.log(`Error: ${error}`);
+        });
+
+      fetch(
+        `https://api.openweathermap.org/data/4.0/onecall/current?lat=${lat}&lon=${lon}&appid=${window.__CONFIG__.VITE_API_KEY}`,
+      )
+        .then((response) => response.json())
+        .then((data) => {
           console.log(data);
+        })
+        .catch((error) => {
+          console.log(`Error: ${error}`);
         });
 
       fetch('https://fakestoreapi.com/products')
@@ -195,6 +208,9 @@
             `;
             productsEl.appendChild(productEl);
           });
+        })
+        .catch((error) => {
+          console.log(`Error: ${error}`);
         });
 
       const creatBoxEl = document.querySelector('#creatBox');
