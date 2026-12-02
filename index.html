@@ -1,279 +1,265 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>setup-demo-2026</title>
+    <title>Weather App - Examples</title>
+    <!-- Font Awesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="src/style_weather.css" />
     <style>
       .form_group_hide {
         display: none;
       }
 
-      .box_content {
-        display: flex;
-        gap: 10px;
-      }
-
-      .box_main {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        border: 3px solid grey;
-        padding: 10px;
-        border-radius: 12px;
-        margin-bottom: 20px;
-      }
-
-      .box_test {
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
-        justify-content: flex-start;
-
-        gap: 10px;
-        border: 1px solid grey;
-        padding: 10px;
-        border-radius: 12px;
-        margin-bottom: 20px;
-        overflow-x: auto;
-      }
-
-      .creat_box,
-      .city_box,
-      .item_task,
-      form {
-        border: 1px solid grey;
-        padding: 7px;
-        border-radius: 12px;
-      }
-
-      .creat_box {
-        overflow-x: auto;
-      }
-
-      .city_box {
-        background-color: aquamarine;
-      }
-
-      .box {
-        margin-top: 10px;
-        width: 100px;
-        height: 100px;
-        min-width: 50px;
-        background-color: #234567;
-      }
-
-      .products {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-      }
-
-      .product {
-        width: 200px;
-        border: 1px solid #000;
-        border-radius: 10px;
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+          'Open Sans', 'Helvetica Neue', sans-serif;
+        line-height: 1.6;
+        color: #2d3748;
+        margin: 0;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 10px;
+        min-height: 100vh;
       }
 
-      .product img {
-        width: 100px;
-        height: 100px;
+      main {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        width: 100%;
+        flex: 1;
+      }
+
+      h1.page-title {
+        color: #2b6cb0;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 10px;
+      }
+
+      h2 {
+        color: #4a5568;
+      }
+
+      .examples-list {
+        list-style-type: none;
+        padding: 0;
+      }
+
+      .examples-list li {
+        margin-bottom: 15px;
+        padding: 15px;
+        background-color: #f7fafc;
+        border-radius: 5px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .examples-list a {
+        display: inline-block;
+        color: #2b6cb0;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+      }
+
+      .examples-list a:hover {
+        text-decoration: underline;
+      }
+
+      .features-list li {
+        margin-bottom: 10px;
+      }
+
+      p {
+        margin: 5px 0 0;
+        color: #718096;
       }
     </style>
   </head>
 
   <body>
-    <!-- <div id="app"></div>
-    <script type="module" src="/src/main.js"></script> 
-    -->
-
-    <div class="box_main">
-      <div class="creat_box">
-        <h2>Создать box</h2>
-        <button id="creatBox">Создать box</button>
-        <div class="box_content">
-          <div class="box"></div>
+    <div id="root">
+      <!-- Header -->
+      <header>
+        <div class="container header-container">
+          <h1>
+            <i class="fas fa-cloud-sun"></i>
+            Weather Forecast
+          </h1>
         </div>
-      </div>
+      </header>
 
-      <div class="box_test">
-        <div class="city_box">
-          <h2>Координаты Москвы</h2>
-          <p class="name_text" />
-          <p class="state_text" />
-          <p class="country_text" />
-          <p class="lat_text" />
-          <p class="lon_text" />
-        </div>
-
-        <div class="item_task">
-          <h2 id="title">Привет Мир</h2>
-          <p class="text">Это параграф 1</p>
-          <p class="text">Это параграф 2</p>
-          <p class="text">Это параграф 3</p>
-        </div>
-
-        <p class="item_task">
-          <button class="product_button_minus">-1</button>
-          <span class="product_count">Это параграф 3</span>
-          <button class="product_button_plus">+1</button>
-        </p>
-
-        <form action="#" class="form">
-          <h2>Оставьте свои данные</h2>
-          <div class="form_group">
-            <label for="name">Имя</label>
-            <input type="text" name="name" id="name" class="input_name" />
+      <main class="container">
+        <!-- Search Form -->
+        <section class="search-section">
+          <div class="card">
+            <h2>Search for a city</h2>
+            <form id="cityForm">
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="cityInput"
+                  placeholder="Enter city name"
+                  aria-label="City name"
+                />
+                <button
+                  type="button"
+                  id="clearButton"
+                  class="clear-button"
+                  aria-label="Clear input"
+                >
+                  <i id="clearn_cityInput" class="fas fa-times-circle"></i>
+                </button>
+              </div>
+              <button type="submit" id="searchButton" class="btn-primary">Search</button>
+            </form>
           </div>
-          <p class="input_text"></p>
-          <button type="submit">Отправить</button>
-        </form>
-      </div>
+        </section>
+        <!-- Desktop layout container for main content and sidebar -->
+        <div class="desktop-container">
+          <!-- Main content - Weather and Map -->
+          <div class="main-content">
+            <!-- Weather Display -->
+            <section class="weather-section">
+              <div class="card">
+                <!-- Weather data container -->
+                <div id="weatherData">
+                  <div class="weather-header">
+                    <div>
+                      <h2 id="cityName">London, GB</h2>
+                      <p id="currentDateTime">Monday, April 29, 2025</p>
+                    </div>
+                    <div class="last-updated">
+                      <i class="fas fa-history"></i>
+                      <span id="lastUpdated">Updated just now</span>
+                    </div>
+                  </div>
+
+                  <div class="weather-content">
+                    <div class="current-weather">
+                      <div class="weather-primary">
+                        <div class="weather-icon">
+                          <img
+                            src="https://openweathermap.org/img/wn/04d@2x.png"
+                            alt="Weather condition"
+                          />
+                        </div>
+                        <div>
+                          <div class="temperature">15°C</div>
+                          <div class="weather-description">Broken Clouds</div>
+                        </div>
+                      </div>
+
+                      <div class="weather-details">
+                        <div class="weather-detail">
+                          <i class="fas fa-wind"></i>
+                          <div>
+                            <p>Wind</p>
+                            <p class="wind_speed">4.1 m/s</p>
+                          </div>
+                        </div>
+                        <div class="weather-detail">
+                          <i class="fas fa-tint"></i>
+                          <div>
+                            <p>Humidity</p>
+                            <p class="humidity">76%</p>
+                          </div>
+                        </div>
+                        <div class="weather-detail">
+                          <i class="fas fa-compress-alt"></i>
+                          <div>
+                            <p>Pressure</p>
+                            <p class="pressure">1015 hPa</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Loading state (initially hidden in this example) -->
+                <div class="state-container">
+                  <div class="spinner" role="status" aria-label="loading">
+                    <span class="sr-only">Loading...</span>
+                  </div>
+                  <p>Loading weather data...</p>
+                </div>
+
+                <!-- Error state (initially hidden in this example) -->
+                <div class="state-container hidden">
+                  <div class="state-icon error">
+                    <i class="fas fa-exclamation-circle"></i>
+                  </div>
+                  <h3>Unable to fetch weather data</h3>
+                  <p>City not found. Please check the spelling and try again.</p>
+                  <button class="btn-primary">Try Again</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Map Display -->
+            <section class="map-section">
+              <div class="card">
+                <div class="section-header">
+                  <h2>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Location Map
+                  </h2>
+                </div>
+                <div class="map-container">
+                  <!-- Map image (Base64 placeholder) -->
+                  <img
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAGQCAYAAABWJQQ0AAAAAXNSR0IArs4c6QAAIABJREFUeF7t3Wm3JEXVBtDCCREQJ5wRQRRHcPj//0BFcECZVBxQcQLnEddz15v3zY7Oqsoa7ul7bu9cqz9oV2VE7BPNyqciI/Oeb37zm29tHAQIECBAgAABAgQIECgQuEcAKVDWBAECBAgQIECAAAECFwICiIlAgAABAgQIECBAgECZgABSRq0hAgQIECBAgAABAgQEEHOAAAECBAgQIECAAIEyAQGkjFpDBAgQIECAAAECBAgIIOYAAQIECBAgQIAAAQJlAgJIGbWGCBAgQIAAAQIECBAQQMwBAgQIECBAgAABAgTKBASQMmoNESBAgAABAgQIECAggJgDBAgQIECAAAECBAiUCQggZdQaIkCAAAECBAgQIEBAADEHCBAgQIAAAQIECBAoExBAyqg1RIAAAQIECBAgQICAAGIOECBAgAABAgQIECBQJiCAlFFriAABAgQIECBAgAABAcQcIECAAAECBAgQIECgTEAAKaPWEAECBAgQIECAAAECAog5QIAAAQIECBAgQIBAmYAAUkatIQIECBAgQIAAAQIEBBBzgAABAgQIECBAgACBMgEBpIxaQwQIECBAgAABAgQICCDmAAECBAgQIECAAAECZQICSBm1hggQIECAAAECBAgQEEDMAQIECBAgQIAAAQIEygQEkDJqDREgQIAAAQIECBAgIICYAwQIECBAgAABAgQIlAkIIGXUGiJAgAABAgQIECBAQAAxBwgQIECAAAECBAgQKBMQQMqoNUSAAAECBAgQIECAgABiDhAgQIAAAQIECBAgUCYggJRRa4gAAQIECBAgQIAAAQHEHCBAgAABAgQIECBAoExAACmj1hABAgQIECBAgAABAgKIOUCAAAECBAgQIECAQJmAAFJGrSECBAgQIECAAAECBAQQc4AAAQIECBAgQIAAgTIBAaSMWkMECBAgQIAAAQIECAgg5gABAgQIECBAgAABAmUCAkgZtYYIECBAgAABAgQIEBBAzAECBAgQIECAAAECBMoEBJAyag0RIECAAAECBAgQICCAmAMECBAgQIAAAQIECJQJCCBl1BoiQIAAAQIECBAgQEAAMQcIECBAgAABAgQIECgTEEDKqDVEgAABAgQIECBAgIAAYg4QIECAAAECBAgQIFAmIICUUWuIAAECBAgQIECAAAEBxBwgQIAAAQIECBAgQKBMQAApo9YQAQIECBAgQIAAAQICiDlAgAABAgQIECBAgECZgABSRq0hAgQIECBAgAABAgQEEHOAAAECBAgQIECAAIEyAQGkjFpDBAgQIECAAAECBAgIIOYAAQIECBAgQIAAAQJlAgJIGbWGCBAgQIAAAQIECBAQQMwBAgQIECBAgAABAgTKBASQMmoNESBAgAABAgQIECAggJgDBAgQIECAAAECBAiUCQggZdQaIkCAAAECBAgQIEBAADEHCBAgQIAAAQIECBAoExBAyqg1RIAAAQIECBAgQICAAGIOECBAgAABAgQIECBQJiCAlFFriAABAgQIECBAgAABAcQcIECAAAECBAgQIECgTEAAKaPWEAECBAgQIECAAAECAog5QIAAAQIECBAgQIBAmYAAUkatIQIECBAgQIAAAQIEBBBzgAABAgQIECBAgACBMgEBpIxaQwQIECBAgAABAgQICCDmAAECBAgQIECAAAECZQICSBm1hggQIECAAAECBAgQEEDMAQIECBAgQIAAAQIEygQEkDJqDREgQIAAAQIECBAgIICYAwQIECBAgAABAgQIlAkIIGXUGiJAgAABAgQIECBAQAAxBwgQIECAAAECBAgQKBMQQMqoNUSAAAECBAgQIECAgABiDhAgQIAAAQIECBAgUCYggJRRa4gAAQIECBAgQIAAAQHEHCBAgAABAgQIECBAoExAACmj1hABAgQIECBAgAABAgKIOUCAAAECBAgQIECAQJmAAFJGrSECBAgQIECAAAECBAQQc4AAAQIECBAgQIAAgTIBAaSMWkMECBAgQIAAAQIECAgg5gABAgQIECBAgAABAmUCAkgZtYYIECBAgAABAgQIEBBAzAECBAgQIECAAAECBMoEBJAyag0RIECAAAECBAgQICCAmAMECBAgQIAAAQIECJQJCCBl1BoiQIAAAQIECBAgQEAAMQcIECBAgAABAgQIECgTEEDKqDVEgAABAgQIECBAgIAAYg4QIECAAAECBAgQIFAmIICUUWuIAAECBAgQIECAAAEBxBwgQIAAAQIECBAgQKBMQAApo9YQAQIECBAgQIAAAQICiDlAgAABAgQIECBAgECZgABSRq0hAgQIECBAgAABAgQEEHOAAAECBAgQIECAAIEyAQGkjFpDBAgQIECAAAECBAgIIOYAAQIECBAgQIAAAQJlAgJIGbWGCBAgQIAAAQIECBAQQMwBAgQIECBAgAABAgTKBASQMmoNESBAgAABAgQIECAggJgDBAgQIECAAAECBAiUCQggZdQaIkCAAAECBAgQIEBAADEHCBAgQIAAAQIECBAoExBAyqg1RIAAAQIECBAgQICAAGIOECBAgAABAgQIECBQJiCAlFFriAABAgQIECBAgAABAcQcIECAAAECBAgQIECgTEAAKaPWEAECBAgQIECAAAECAog5QIAAAQIECBAgQIBAmYAAUkatIQIECBAgQIAAAQIEBBBzgAABAgQIECBAgACBMgEBpIxaQwQIECBAgAABAgQICCDmAAECBAgQIECAAAECZQICSBm1hggQIECAAAECBAgQEEDMAQIECBAgQIAAAQIEygQEkDJqDREgQIAAAQIECBAgIICYAwQIECBAgAABAgQIlAkIIGXUGiJAgAABAgQIECBAQAAxBwgQIECAAAECBAgQKBMQQMqoNUSAAAECBAgQIECAgABiDhAgQIAAAQIECBAgUCYggJRRa4gAAQIECBAgQIAAAQHEHCBAgAABAgQIECBAoExAACmj1hABAgQIECBAgAABAgKIOUCAAAECBAgQIECAQJmAAFJGrSECBAgQIECAAAECBAQQc4AAAQIECBAgQIAAgTIBAaSMWkMECBAgQIAAAQIECAgg5gABAgQIECBAgAABAmUCAkgZtYYIECBAgAABAgQIEBBAzAECBAgQIECAAAECBMoEBJAyag0RIECAAAECBAgQICCAmAMECBAgQIAAAQIECJQJCCBl1BoiQIAAAQIECBAgQEAAMQcIECBAgAABAgQIECgTEEDKqDVEgAABAgQIECBAgIAAYg4QIECAAAECBAgQIFAmIICUUWuIAAECBAgQIECAAAEBxBwgQIAAAQIECBAgQKBMQAApo9YQAQIECBAgQIAAAQICiDlAgAABAgQIECBAgECZgABSRq0hAgQIECBAgAABAgQEEHOAAAECBAgQIECAAIEyAQGkjFpDBAgQIECAAAECBAgIIOYAAQIECBAgQIAAAQJlAgJIGbWGCBAgQIAAAQIECBAQQMwBAgQIECBAgAABAgTKBASQMmoNESBAgAABAgQIECAggJgDBAgQIECAAAECBAiUCQggZdQaIkCAAAECBAgQIEBAADEHCBAgQIAAAQIECBAoExBAyqg1RIAAAQIECBAgQICAAGIOECBAgAABAgQIECBQJiCAlFFriAABAgQIECBAgAABAcQcIECAAAECBAgQIECgTEAAKaPWEAECBAgQIECAAAECAog5QIAAAQIECBAgQIBAmYAAUkatIQIECBAgQIAAAQIEBBBzgAABAgQIECBAgACBMgEBpIxaQwQIECBAgAABAgQICCDmAAECBAgQIECAAAECZQICSBm1hggQIECAAAECBAgQEEDMAQIECBAgQIAAAQIEygQEkDJqDREgQIAAAQIECBAgIICYAwQIECBAgAABAgQIlAkIIGXUGiJAgAABAgQIECBAQAAxBwgQIECAAAECBAgQKBMQQMqoNUSAAAECBAgQIECAgABiDhAgQIAAAQIECBAgUCYggJRRa4gAAQIECBAgQIAAAQHEHCBAgAABAgQIECBAoExAACmj1hABAgQIECBAgAABAgKIOUCAAAECBAgQIECAQJmAAFJGrSECBAgQIECAAAECBAQQc4AAAQIECBAgQIAAgTIBAaSMWkMECBAgQIAAAQIECAgg5gABAgQIECBAgAABAmUCAkgZtYYI3N0C7373uzfvfOc7D0J46623Nn/96183//3vfw/6XqcPv+1tb9vcf//9t3X5P//5z8XYjz3e8Y53bO67777bvv7Pf/5z849//OPY07b8XnznFm+88cbmX//6V8ux6DQBAgRugoAAchOqaAwEGgh87Wtf2+Ri+5gjQeTf//735re//e3ml7/85TGnuLbf+fCHP7x55JFHFvv3zDPPHB2+PvvZz27e+973LgaQ7373u9fW4yo69uUvf3lz7733Xp46c+i11167iqackwABAgRWCAggK5B8hACB0wVOCSDz1hNEXnnllc2f/vSn0zt1wBnuueeezfvf//7Lb+QX9HP0YVcA+cUvfrH51a9+dUAv//+jX//61zfp83hkBUQAEUCOmlS+RIAAgTMJCCBngnQaAgR2C5wrgEytPP/88yfdonRovd73vvdtPvOZz1x+LbeFZYXi1GNXAMmtUt/73vcObuKhhx7aPPHEE4vfE0A2F6toVkAOnla+QIAAgbMJCCBno3QiAgR2CYwBJLdVbduLkF/uc7tW/rz97W9fPG1WQp599tky9DsRQDK473znO5vsBznk+NznPrd58MEHBZD/E3AL1iGzx2cJECBw9QICyNUba4EAgc1mMwaQ3L70wgsv7LVJAPnUpz61+cAHPnDbZ3/zm99sfvazn+09xzk+cKcCSH6pP3Tfy7bbr+JgBcQKyDn+PTgHAQIEThEQQE7R810CBFYLHBtApgY+8YlPbD760Y/e0t7f//73zfe///3VfTjlg3cqgBx6G9bYz3HMAogAcsq/A98lQIDAOQQEkHMoOgcBAnsFTg0gaeCrX/3qLbdknWsfxt7ObzabOxVA0rfcapZbztYcu26/yvcFEAFkzTzyGQIECFylgABylbrOTYDApcA5AsiTTz65eeCBB25R/fa3v73JfpIcec/IfJUkF9u//vWv91bhYx/72CbvzciRc+XpU9M5P/nJT148TSrvkRj3VeQWsOnIbVKH7tXId8dN6AlV+TP1J5/Jk7DSpzXHePvVX/7yl1veM7I2gDz88MObD37wgxem6UsM0q+MMU8A+/3vf795/fXXL52W+pY9PB/60Icu/yorVm+++ebF/45lVrXe9a53XZx/2hOU/v7ud7/b/PnPf14z3FWf2bYHJLf3ffzjH99k0376kP5mfH/7298u2s8Y0+dDjrzvJufL+DJnpj1M01PTckvdvneQxDo201PM0odYz93yWOGc+49//OPFU+GWjnw/fcnjmPMulOlRxKljVtYyf//whz8cMjyfJUCAwFkEBJCzMDoJAQL7BM4RQPIUqqxEzI/nnnvu8oIuF8yf/vSnL/967QrJN77xjVvOmcfU5kI9F3hZdVlzZD/LMY/lHQNILsRzAT6/cF8bGvKY4Mcff/yW8ecCdb5/Zt+5cuGbPq15Z8vU15/+9KeLRLnwzftIpiMX3nmq1xe+8IVNLtR3Hbn4//GPf7yGfu9nlgJIgsa296/MT5ix5f0za47Yzx/VvO07mScvv/zy1sCa0PfUU09dfn164MLS+fOyyjwRbjwSOLIatq+O+TeSMcbbQYAAgSoBAaRKWjsE7nKBcwSQpRWQb33rW5eyNyWAZF9LLpq3Ba1tU2n0SfjIBebaALIU8NZM221hYQwguZBOaMkF9pojgSUX1/tWDPadawwgWVHYF4AOCSFZxfn85z+/elw5dxx++MMfLj5KeimAZGUoqxnjsRRAsqqTVb1DjsyVhCIHAQIEKgQEkAplbRAgcPRTsCa63E6S1Yj5L7rjo3jPHUDSVoLTmuPY95IsrYDktrL8Aj6/UM+tZD//+c93dmW8/epHP/rRxWrG/Ff5bSsg294dkgvlBICsGGRFKH1aesHhT37yk4uVm/kxBpClzue8aSPnXjrvtl/419Rk+swYQJa+m6CW9pf6kM9Pq2Ljd3PrVmq19L2MK3+2rULk77IilJrMjzGA7Brr6JMVwPw7OGaMWenZtpp1iLfPEiBAYJ+AALJPyN8TIHAWgVNXQJY2V+dX4fyKPB3nDiDzgVdtQs9FaQJIHj2cfRjTkRCQ2822HVnleOyxxy7/err9bFzV2BZAvvSlL922KrD0COBcaOcX9vGJZG+88cbmpZdeWh1AshckoWW+uvGRj3zklr0P08lefPHFy70jx0zGXQEk+yCyvyZeObIykpWk+R6c/P/bAuDSvMyY0ufsJcmRAJKA9+ijj972Xps45LOHBJDUMOfOSk72qmT1Ikf2eIwrZ1Pf5/uaMsbUbymoHPLAg2Nq4TsECBCIgABiHhAgUCJwTADJrS25sM6F6XhBmE6Pqw43KYBk7F/5ylduqc22X+HzodwClPv+pyObi7M5eW0AGVdP8n6V+Sb7cZIk7Mxv7VoKSNtWQLJSkvCxdGQMGcv82Be+9k3gpQCybfUh58pqTFY15isXS498fs973nOxn2V+LAWK6e8zh9OX+cs1p8C5JoDks9kXs23jePqSPk3Hrtu88pmlW7Uq362zr27+ngCBmysggNzc2hoZgWslMAaQdG560tRSR7fdCjN9dukX95sUQDLO8TasPAnp1VdfXazrGCCmcLYmgMQ6358f8701Sw2OG95zK1Xe2j4/lgLImgcDZKVgvgk/58xKV1a8jjmWAkieWpYVnm3HuOF7vN0v3xvPm7HFYNe8Tgh5+umnb2k2NZ2ecpW/2HYL1q7b/Jas940xbT3xxBO37C1ZquMx5r5DgACBXQICiPlBgECJwFIAObbh/CKejdrjY29vWgDJI4Cz+jMd21YCxnHPLyLXBJCcPysa0y/++bV/32N/x70rawPImkcKL+292bcis2sujUFhzUV2NnFnhWA6xuC0FNrGILGtT+Nq1bi6shRAlgL3/PxjnZcC01J/cjtWbr+bH8fuZzr237PvESBw9wkIIHdfzY2YwB0ROFcA2XX7zk0LIEsXotm0nHc4zI9tt1/lM2sDyNpJkVvDsvqRi/P5LUprA0iC45p3a4wrOqdskF56Clb6sesY59J4q9TSrWJZ/VjzLpgx3Ix2S3Xftw9m3MOTR/3m0dBrjvHfZh52sOb9OWvO7TMECBBYEhBAzAsCBEoEDr0Fa+pUfsnNBXc23SZ87LoN56YFkBhkH0gu+qdjvBBf+iV+/gv2MQEkexSy6T639WRj8/Qywl3vlFgTQJb2O2ybfOO4s9k6T/U65hgDyK59GtP5x1vMxr6PK0D5Xp5IteaI5/go4vktb0sB5JlnnrncKL/URp4QN99bkhWbNUEv55rvG8n/PiXsrRm/zxAgQEAAMQcIECgROGYT+qEdu4kBJC8GnD9xary1JnslsmdiOsYgcEgAScDIueaby9fWYE0AWXPr09ReXmCYADQd+16guKufYwBZs9F6XwDZ9bjbtWbzz+0LIPv25Iwv0zymD9N3zvkSyFP64bsECNxcAQHk5tbWyAhcKwEBZLkc294DMn16adPy/Dam8clH48Xj2gCSIJNH/+7b/D/1KysC88+uCSCHPM1qvMA/ZwBZszl7XwAZb3s79R/bKQHkkPeGrOmnlxKuUfIZAgROERBATtHzXQIEVgtc1wCytOF56XG31e8BmcOOv+BP+2CWbr8a91isCSD33Xff5otf/OJiLRM0suqSAJBb4ab3TuS2nTxBaTrWBJBDVkDG92ssPQZ37eQb/c4RQManR6Uv496ctf3L7VI/+MEPLj++FCh2rYAszYOc89g3yGeFaNcjmNeOy+cIECCwTUAAMTcIECgRuK4BZOkpQNctgGzbtDzefrX05KM1AWTpJYS5mM5bsbOZeekYA9maAJLz7LuVaGpr7NM594CcI4CM79A4ZH/Lvn9whwaQnG/ctL/maWP7+uHvCRAgcFUCAshVyTovAQK3CNyJALLmonC8uE+nr1sAyebibDKeH/nFPLcpzTcQLz0hbE0AGS9e16w2jG9qXxtA1r7PY9xUnccC56L6mOMqVkDGAJZ+5Q32u94BMu/7fEN/vjP/3jEBZNy0v++xvdv6kv9/eiv8Mda+Q4AAgTUCAsgaJZ8hQOBkgYoAMt63n07vezTquIfiOgaQ9GlcEcjbsDPe+bH0iNt9AWRpBShv285ekl3HmndrHPtyvKU6Pvfcc0ffUnQVAWRpb87ax9eOG+zz9Kw8uWw6jgkgTz755OaBBx64PMfa293yhLWEl33z6OT/ADgBAQIEZgICiOlAgECJQEUAyWpAAsX8eOWVVza5WF86lj5/XQNInoSVJ2JtO7a9eG5fAFna/7FvlWIptKxdAVmzEX38NX/txfQ2m6sIIGlrnNNr+rlkN94SdkwAGW8JS//WvLxxDC5r3lRf8h8MjRAgcKMFBJAbXV6DI3B9BCoCyNKtStk8nZf3jbfG5CIvqwrzdydMWmtuwcpnT/lVfmpr31Owps8tbZafV3fbuxv2BZCcY3yEawJbgtvS8dBDD1283HB8WtbaAJJz7nrPxOOPP37bys4hL9Vb6vNVBZC8pT5vq58fux5hm1WTbPYf3wEyvuPjmACSPiy9CyRhMu/QWTqW3mWyq/bX578mekKAQHcBAaR7BfWfQBOBigASiqeffnqTC735kRCSp/rkvvj8Xd4Xkj/bHjm7FECWVkuyVyJvjM7qQx5desyxNoDk3Ll4zYrF0rH0hvR8bk0AWTLLfpJXX331cj9A2s2v7Nn7sO149tlnLyymY+kWrOnvcttRzp8XS6YO+Wwu5rNCMD8SHFOPY5/olHNdVQDJuZ966qnbAkUu+Kexpf+Zc3m3SsY3zrmlfTvHBpClW9fSx+yfSTuTYebyI488csstW/ncOayP+TfgOwQI3H0CAsjdV3MjJnBHBKoCyNKm8kMHvBRAlh51Oj/vCy+8sPWJUbvaPySALP1inXPvuq1pTQBZ+iV/6nNuycnY174fJN+b9qLsCiBra/LSSy9dBMdTjqsMIPfff/8m7wTZdozvS5l/Lk8aS3Acj2MDSM6ztKdpOv+uvuQzL7/88tFB+pT6+C4BAnefgABy99XciAncEYGqAJLBjU9o2jXg3DLz4IMP3vIr9lIA2XdxVxFAtoWg119//eIX96VjTQDZN7bxvLmQzSN6E1yWVmSyoTorHGMAmZ72NH8C1K7a7BrXIZP4KgNI+pHb0nLr2Npx5TtZKcqTzJZWdk4JIJkjeUfJ/C3ya6w8tneNks8QIHAuAQHkXJLOQ4DAToHx/vQ333xz8+KLL16ZWm53yQXytiO/7GeTbvYjjBeo2/Z25MIwv3bnyUHjcWwAGd/lse/RwWuf2jX177HHHru4/Wc6tv3qngvXRx999OLWtF1HbpnKL+W5cM5Tl/LCwHF1ZFsAiXl+8c/G53vvvXdrM9lPkoCz7eEBh06a8Qlia55WlVAxf9Hivs3Z2UuUp1tlRWTXkfNkzuW2qG2Pux2fsLVvTiy1l5rnMc37Vq4SFOOx7X0vh1r7PAECBNYICCBrlHyGAIG2ArnfPReT0yNKc39+LqJPubjNPoWcb/rFO+fLn5twZGwPP/zwxcpGQsL0Ru2ML7+SJxzMj4SyXOzGOZ/N57LfIBfN4wrI/CI+fgmICXO54M6KQGqTFw7mAr3rEb/Mt6yqxTABYHqTfPYJVY4t8zM1yJ8Eo1infgmP2b/02muvXbzh3kGAAIFqAQGkWlx7BAgQuEsEdgWQu4TAMAkQIEBgQUAAMS0IECBA4EoEBJArYXVSAgQItBcQQNqX0AAIECBwPQUEkOtZF70iQIDAnRYQQO50BbRPgACBGyoggNzQwhoWAQIEThQQQE4E9HUCBAgQWBYQQMwMAgQIEFgSEEDMCwIECBC4EgEB5EpYnZQAAQLtBQSQ9iU0AAIECFxPAQHketZFrwgQIHCnBQSQO10B7RMgQOCGCuTlfPOXQeadE5XvwbihrIZFgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gJruchmAAAKAklEQVQCSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gL/A0wMijGI898KAAAAAElFTkSuQmCC"
+                    alt="Map of London"
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+          <!-- Sidebar - Search History -->
+          <div class="sidebar">
+            <!-- Search History -->
+            <section class="history-section">
+              <div class="card">
+                <div class="section-header">
+                  <h2>
+                    <i class="fas fa-history"></i>
+                    Search History
+                  </h2>
+                </div>
+              </div>
+
+              <div class="history-container">
+                <div id="historyContainer" class="history-list">
+                  <div class="history-actions">
+                    <button class="btn-secondary">
+                      <i class="fas fa-trash-alt"></i>
+                      Clear History
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <div class="container">
+          <p>
+            Weather Forecast App &copy;
+            <script type="module" src="src/script.js">
+              document.write(new Date().getFullYear());
+            </script>
+          </p>
+          <p>Weather data provided by OpenWeatherMap</p>
+        </div>
+      </footer>
     </div>
-
-    <div class="products"></div>
-
-    <!-- 
-        "name": "Moscow",
-        "lat": 55.7504461,
-        "lon": 37.6174943,
-        "country": "RU",
-        "state": "Moscow"
-        
-        "name": "London",
-        "lat": 51.5073219,
-        "lon": -0.1276474,
-        "country": "GB",
-        "state": "England"
-  -->
-
-    <script>
-      window.__CONFIG__ = {
-        VITE_API_KEY: '%VITE_API_KEY%',
-      };
-
-      const lat = 55.7504461;
-      const lon = 37.6174943;
-      const city = 'Moscow';
-      const state = 'Moscow';
-      const country = 'RU';
-
-      fetch(
-        `http://api.openweathermap.org/geo/1.0/direct?q=${city},${state},${country}&appid=${window.__CONFIG__.VITE_API_KEY}`,
-      )
-        .then((response) => response.json())
-        .then((data) => {
-          const name_textEl = document.querySelector('.name_text');
-          const state_textEl = document.querySelector('.state_text');
-          const country_textEl = document.querySelector('.country_text');
-
-          const lat_textEl = document.querySelector('.lat_text');
-          const lon_textEl = document.querySelector('.lon_text');
-
-          name_textEl.textContent = `Город - ${data[0].name}`;
-          state_textEl.textContent = `Район - ${data[0].state}`;
-          country_textEl.textContent = `Страна - ${data[0].country}`;
-
-          lat_textEl.textContent = `Широта - ${data[0].lat}`;
-          lon_textEl.textContent = `Долгота - ${data[0].lon}`;
-
-          fetch(
-            `https://api.openweathermap.org/data/4.0/onecall/current?lat=${data[0].lat}&lon=${data[0].lon}&appid=${window.__CONFIG__.VITE_API_KEY}`,
-          )
-            .then((response) => response.json())
-            .then((data) => {
-              console.log(data);
-            })
-            .catch((error) => {
-              console.log(`Error: ${error}`);
-            });
-        })
-        .catch((error) => {
-          console.log(`Error: ${error}`);
-        });
-
-      fetch('https://fakestoreapi.com/products')
-        .then((response) => response.json())
-        .then((data) => {
-          const productsEl = document.querySelector('.products');
-          data.forEach((product) => {
-            const productEl = document.createElement('div');
-            productEl.classList.add('product');
-            productEl.innerHTML = `
-            <img class="product__image" src="${product.image}" alt="${product.title}">
-            <h3 class="product__title">${product.title}</h3>
-            <p class="product__price">${product.price}</p>
-            <p><button disabled class="product__button_minus">-</button> <span class="product__count">1</span> <button
-            class="product__button_plus">+</button></p>
-            `;
-            productsEl.appendChild(productEl);
-          });
-        })
-        .catch((error) => {
-          console.log(`Error: ${error}`);
-        });
-
-      const creatBoxEl = document.querySelector('#creatBox');
-      const boxContentEl = document.querySelector('.box_content');
-
-      creatBoxEl.addEventListener('click', () => {
-        const boxEl = document.createElement('div');
-        boxEl.classList.add('box');
-        boxContentEl.appendChild(boxEl);
-      });
-
-      const formEl = document.querySelector('.form');
-      const formGroupEl = document.querySelector('.form_group');
-
-      const inputEl = document.querySelector('.input_name');
-      const inputTextEl = document.querySelector('.input_text');
-
-      formEl.addEventListener('submit', () => {
-        event.preventDefault();
-        inputTextEl.textContent = 'Форма отправлена на сервер';
-        formGroupEl.classList.add('form_group_hide');
-      });
-
-      inputEl.addEventListener('input', () => {
-        const value = event.target.value;
-        inputTextEl.textContent = value;
-      });
-
-      console.log(title);
-      const textEls = document.querySelectorAll('.text');
-      console.log(textEls);
-      textEls.forEach((el) => {
-        console.log(el);
-      });
-
-      let count = 0;
-      const product_button_minusEl = document.querySelector('.product_button_minus');
-      const product_button_plusEl = document.querySelector('.product_button_plus');
-      const product_countEl = document.querySelector('.product_count');
-
-      product_countEl.textContent = count;
-      product_button_minusEl.disabled = true;
-
-      product_button_minusEl.addEventListener('click', () => {
-        if (count > 0) {
-          count--;
-          product_countEl.textContent = count;
-        }
-        console.log(count);
-        if (count === 0) {
-          product_button_minusEl.disabled = true;
-        }
-      });
-      product_button_plusEl.addEventListener('click', () => {
-        count++;
-        product_countEl.textContent = count;
-        product_button_minusEl.disabled = false;
-      });
-    </script>
   </body>
 </html>
