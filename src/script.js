@@ -11,7 +11,7 @@ const clearn_cityInputEl = document.querySelector('#clearn_cityInput');
 const mapContainerEl = document.querySelector('.map-container');
 
 // Находим контейнер div
-const historyListEl = document.querySelector('#historyContainer');
+const historyContainerEl = document.querySelector('.history-container');
 const btnSecondaryEl = document.querySelector('.btn-secondary');
 
 btnSecondaryEl.addEventListener('click', (event) => {
@@ -25,7 +25,7 @@ window.addEventListener('load', function () {
 });
 
 function GetListHistory() {
-  if (historyListEl) {
+  if (historyContainerEl) {
     const divsToRemove = document.querySelectorAll('div.history-item');
     divsToRemove.forEach((div) => {
       div.remove();
@@ -60,14 +60,15 @@ function GetListHistory() {
 
         div_city_info.append(h3El);
 
-        const pEl = document.createElement('p');
-        pEl.textContent = 'Apr 29, 09:30 AM';
+        // const pEl = document.createElement('p');
+        // pEl.textContent = 'Apr 29, 09:30 AM';
         // div_city_info.append(pEl);
 
         div_history_item.append(div_history_item_city);
         div_history_item_city.append(div_city_icon);
         div_history_item_city.append(div_city_info);
-        historyListEl.append(div_history_item);
+        // historyListEl.prepend(div_history_item);
+        historyContainerEl.prepend(div_history_item);
       }
     });
   }
@@ -89,7 +90,7 @@ input_cityInputEl.addEventListener('input', (event) => {
 cityFormEl.addEventListener('submit', (event) => {
   event.preventDefault();
 
-  const city_name = input_cityInputEl.value;
+  const city_name = input_cityInputEl.value.trim();
   cityNameEl.textContent = city_name;
   const cities = localStorage.getItem('CITIES');
   if (city_name !== '') {
@@ -121,43 +122,42 @@ lastUpdatedEl.addEventListener('click', (event) => {
 });
 
 function getWeather(city_name) {
-  fetch(
-    `https://api.openweathermap.org/data/2.5/weather?units=metric&q=${city_name}&appid=${apiKey}`,
-  )
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error('Ошибка HTTP: ' + response.status);
-      }
-      return response.json();
-    })
-    .then((data) => {
-      const city_name = input_cityInputEl.value;
-      const currentDateTimeEl = document.querySelector('#currentDateTime');
-      const temperatureEl = document.querySelector('.temperature');
-      const weather_descriptionEl = document.querySelector('.weather-description');
-      const wind_speedEl = document.querySelector('.wind_speed');
-      const humidityEl = document.querySelector('.humidity');
-      const pressureEl = document.querySelector('.pressure');
+  if (city_name !== '') {
+    fetch(
+      `https://api.openweathermap.org/data/2.5/weather?units=metric&q=${city_name}&appid=${apiKey}`,
+    )
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Ошибка HTTP: ' + response.status);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        const city_name = input_cityInputEl.value;
+        const currentDateTimeEl = document.querySelector('#currentDateTime');
+        const temperatureEl = document.querySelector('.temperature');
+        const weather_descriptionEl = document.querySelector('.weather-description');
+        const wind_speedEl = document.querySelector('.wind_speed');
+        const humidityEl = document.querySelector('.humidity');
+        const pressureEl = document.querySelector('.pressure');
 
-      currentDateTimeEl.textContent =
-        new Date().toLocaleTimeString() + ' - ' + new Date().toLocaleDateString();
-      temperatureEl.textContent = `${data.main.temp}°C`;
-      weather_descriptionEl.textContent = data.weather.description;
-      wind_speedEl.textContent = `${data.wind.speed} m/s`;
-      humidityEl.textContent = `${data.main.humidity} %`;
-      pressureEl.textContent = `${data.main.pressure} hPa`;
+        currentDateTimeEl.textContent =
+          new Date().toLocaleTimeString() + ' - ' + new Date().toLocaleDateString();
+        temperatureEl.textContent = `${data.main.temp}°C`;
+        weather_descriptionEl.textContent = data.weather.description;
+        wind_speedEl.textContent = `${data.wind.speed} m/s`;
+        humidityEl.textContent = `${data.main.humidity} %`;
+        pressureEl.textContent = `${data.main.pressure} hPa`;
 
-      stateContainerEl.classList.add('form_group_hide');
+        stateContainerEl.classList.add('form_group_hide');
 
-      const lon = data.coord.lon;
-      const lat = data.coord.lat;
-
-      mapContainerEl.innerHTML = '';
-      mapContainerEl.innerHTML = `<img src="https://api.example.com/staticmap?center=40.7128,-74.0060&zoom=16&size=600x400&maptype=streets&markers=color:blue%7Clabel:S%7C${lon},${lat}" alt='Map of ${city_name}'/>`;
-    })
-    .catch((error) => {
-      console.log(`Error: ${error}`);
-    });
+        //Карта
+        const lon = data.coord.lon;
+        const lat = data.coord.lat;
+        mapContainerEl.innerHTML = `<img src="https://api.example.com/staticmap?center=40.7128,-74.0060&zoom=16&size=600x400&maptype=streets&markers=color:blue%7Clabel:S%7C${lon},${lat}" alt='Map of ${city_name}'/>`;
+      })
+      .catch((error) => {
+        console.log(`Error: ${error}`);
+      });
+  }
 }
-
-historyListEl;
