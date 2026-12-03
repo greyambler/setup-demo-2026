@@ -24,7 +24,10 @@ jobs:
           EOF
 
       - name: Build
-        run: npm run build
+
+        run: |
+          cat .env.local
+          npm run build
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
