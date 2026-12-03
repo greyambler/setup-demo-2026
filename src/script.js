@@ -1,4 +1,5 @@
 const apiKey = import.meta.env.VITE_API_KEY;
+// const googleKey = import.meta.env.VITE_GOOGL_KEY;
 
 const cityFormEl = document.querySelector('#cityForm');
 const input_cityInputEl = document.querySelector('#cityInput');
@@ -60,15 +61,15 @@ function GetListHistory() {
 
         div_city_info.append(h3El);
 
-        // const pEl = document.createElement('p');
-        // pEl.textContent = 'Apr 29, 09:30 AM';
-        // div_city_info.append(pEl);
-
         div_history_item.append(div_history_item_city);
         div_history_item_city.append(div_city_icon);
         div_history_item_city.append(div_city_info);
-        // historyListEl.prepend(div_history_item);
         historyContainerEl.prepend(div_history_item);
+
+        div_history_item.addEventListener('click', (event) => {
+          event.preventDefault();
+          input_cityInputEl.value = item;
+        });
       }
     });
   }
@@ -155,6 +156,21 @@ function getWeather(city_name) {
         const lon = data.coord.lon;
         const lat = data.coord.lat;
         mapContainerEl.innerHTML = `<img src="https://api.example.com/staticmap?center=40.7128,-74.0060&zoom=16&size=600x400&maptype=streets&markers=color:blue%7Clabel:S%7C${lon},${lat}" alt='Map of ${city_name}'/>`;
+        //maps.googleapis.com/maps/api/staticmap?center=ШИРОТА,ДОЛГОТА&zoom=Z&size=WxH&key=ВАШ_API_KEY
+
+        // const mapUrl = `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lon}&zoom=16&size=600x400&key=${googleKey}`;
+        // mapContainerEl.innerHTML = `<img src=${mapUrl} alt='Map of ${city_name}'/>`;
+
+        // const lat = 55.7558;
+        // const lon = 37.6176;
+
+        // const mapUrl = `https://api.example.com/staticmap?center=${lat},${lon}&zoom=14&size=600x400&key=${googleKey}`;
+
+        // mapContainerEl.innerHTML = `<img src=${mapUrl} alt='Карта' />`;
+
+        // const placeholder =
+        //   'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#e0e0e0"/><text x="50%" y="50%" text-anchor="middle" fill="#666">Static Map Mock</text></svg>';
+        // mapContainerEl.innerHTML = placeholder;
       })
       .catch((error) => {
         console.log(`Error: ${error}`);
