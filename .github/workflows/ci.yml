@@ -24,13 +24,12 @@ jobs:
         run: |
           cat > .env.local <<EOF
           VITE_API_KEY=${{ secrets.API_KEY }}
-          VITE_YANDEX_KEY=${{ secrets.MAP_KEY }}
+          VITE_MAP_KEY=${{ secrets.MAP_KEY }}
           EOF
 
       - name: Build
 
         run: |
-          cat .env.local
           npm run build
 
       - name: Deploy to GitHub Pages

@@ -216,8 +216,7 @@ function getStaticMap(data, dataLocal) {
     `&apikey=${yandexKey}`;
 
   mapContainerEl.innerHTML = `<img src=${mapUrl} alt='Карта' />`;
-
-  mapSectionEl.classList.remove('hidden');
+  if (yandexKey) mapSectionEl.classList.remove('hidden');
 }
 
 function setControlPage(data) {
