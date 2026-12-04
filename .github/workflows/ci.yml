@@ -30,6 +30,7 @@ jobs:
       - name: Build
 
         run: |
+          cat .env.local
           npm run build
 
       - name: Deploy to GitHub Pages
