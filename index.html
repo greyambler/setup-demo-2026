@@ -11,10 +11,6 @@
     />
     <link rel="stylesheet" href="src/style_weather.css" />
     <style>
-      .form_group_hide {
-        display: none;
-      }
-
       body {
         font-family:
           -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
@@ -183,7 +179,7 @@
                 </div>
 
                 <!-- Loading state (initially hidden in this example) -->
-                <div class="state-container">
+                <div id="spinner_div" class="state-container hidden">
                   <div class="spinner" role="status" aria-label="loading">
                     <span class="sr-only">Loading...</span>
                   </div>
@@ -191,19 +187,19 @@
                 </div>
 
                 <!-- Error state (initially hidden in this example) -->
-                <div class="state-container hidden">
+                <div id="error_div" class="state-container hidden">
                   <div class="state-icon error">
                     <i class="fas fa-exclamation-circle"></i>
                   </div>
                   <h3>Unable to fetch weather data</h3>
                   <p>City not found. Please check the spelling and try again.</p>
-                  <button class="btn-primary">Try Again</button>
+                  <button id="tryAgaunButton" class="btn-primary">Try Again</button>
                 </div>
               </div>
             </section>
 
             <!-- Map Display -->
-            <section class="map-section">
+            <section class="map-section hidden">
               <div class="card">
                 <div class="section-header">
                   <h2>

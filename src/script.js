@@ -1,19 +1,29 @@
 const apiKey = import.meta.env.VITE_API_KEY;
-// const googleKey = import.meta.env.VITE_GOOGL_KEY;
+const yandexKey = import.meta.env.VITE_MAP_KEY;
 
 const cityFormEl = document.querySelector('#cityForm');
 const input_cityInputEl = document.querySelector('#cityInput');
 const cityNameEl = document.querySelector('#cityName');
 const searchButtonEl = document.querySelector('#searchButton');
-const stateContainerEl = document.querySelector('.state-container');
+const stateContainerEl = document.querySelector('#spinner_div');
+const errorEl = document.querySelector('#error_div');
 
 const clearn_cityInputEl = document.querySelector('#clearn_cityInput');
 
+const mapSectionEl = document.querySelector('.map-section');
 const mapContainerEl = document.querySelector('.map-container');
 
 // Находим контейнер div
 const historyContainerEl = document.querySelector('.history-container');
 const btnSecondaryEl = document.querySelector('.btn-secondary');
+const btnTryAgaunButtoEl = document.querySelector('#tryAgaunButton');
+
+btnTryAgaunButtoEl.addEventListener('click', (event) => {
+  event.preventDefault();
+
+  errorEl.classList.add('hidden');
+  loadDataCity();
+});
 
 btnSecondaryEl.addEventListener('click', (event) => {
   event.preventDefault();
@@ -78,7 +88,7 @@ function GetListHistory() {
 clearn_cityInputEl.addEventListener('click', (event) => {
   event.preventDefault();
   input_cityInputEl.value = '';
-  stateContainerEl.classList.remove('form_group_hide');
+  stateContainerEl.classList.remove('hidden');
 });
 
 input_cityInputEl.addEventListener('input', (event) => {
@@ -90,7 +100,10 @@ input_cityInputEl.addEventListener('input', (event) => {
 
 cityFormEl.addEventListener('submit', (event) => {
   event.preventDefault();
+  loadDataCity();
+});
 
+function loadDataCity() {
   const city_name = input_cityInputEl.value.trim();
   cityNameEl.textContent = city_name;
   const cities = localStorage.getItem('CITIES');
@@ -105,10 +118,10 @@ cityFormEl.addEventListener('submit', (event) => {
       localStorage.setItem('CITIES', city_name);
     }
   }
-  stateContainerEl.classList.remove('form_group_hide');
+  stateContainerEl.classList.remove('hidden');
   GetListHistory();
   getWeather(city_name);
-});
+}
 
 const lastUpdatedEl = document.querySelector('.last-updated');
 
@@ -116,13 +129,13 @@ lastUpdatedEl.addEventListener('click', (event) => {
   event.preventDefault();
   const city_name = input_cityInputEl.value;
 
-  stateContainerEl.classList.remove('form_group_hide');
+  stateContainerEl.classList.remove('hidden');
   if (city_name !== '') {
     getWeather(city_name);
   }
 });
 
-function getWeather(city_name) {
+async function getWeather(city_name) {
   if (city_name !== '') {
     fetch(
       `https://api.openweathermap.org/data/2.5/weather?units=metric&q=${city_name}&appid=${apiKey}`,
@@ -133,47 +146,95 @@ function getWeather(city_name) {
         }
         return response.json();
       })
-      .then((data) => {
-        const city_name = input_cityInputEl.value;
-        const currentDateTimeEl = document.querySelector('#currentDateTime');
-        const temperatureEl = document.querySelector('.temperature');
-        const weather_descriptionEl = document.querySelector('.weather-description');
-        const wind_speedEl = document.querySelector('.wind_speed');
-        const humidityEl = document.querySelector('.humidity');
-        const pressureEl = document.querySelector('.pressure');
+      .then(async (data) => {
+        setControlPage(data);
 
-        currentDateTimeEl.textContent =
-          new Date().toLocaleTimeString() + ' - ' + new Date().toLocaleDateString();
-        temperatureEl.textContent = `${data.main.temp}°C`;
-        weather_descriptionEl.textContent = data.weather.description;
-        wind_speedEl.textContent = `${data.wind.speed} m/s`;
-        humidityEl.textContent = `${data.main.humidity} %`;
-        pressureEl.textContent = `${data.main.pressure} hPa`;
+        let dataLocal = undefined;
+        try {
+          dataLocal = await getGeo();
+        } catch (error) {
+          console.log(`Error: ${error}`);
+        }
 
-        stateContainerEl.classList.add('form_group_hide');
-
-        //Карта
-        const lon = data.coord.lon;
-        const lat = data.coord.lat;
-        mapContainerEl.innerHTML = `<img src="https://api.example.com/staticmap?center=40.7128,-74.0060&zoom=16&size=600x400&maptype=streets&markers=color:blue%7Clabel:S%7C${lon},${lat}" alt='Map of ${city_name}'/>`;
-        //maps.googleapis.com/maps/api/staticmap?center=ШИРОТА,ДОЛГОТА&zoom=Z&size=WxH&key=ВАШ_API_KEY
-
-        // const mapUrl = `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lon}&zoom=16&size=600x400&key=${googleKey}`;
-        // mapContainerEl.innerHTML = `<img src=${mapUrl} alt='Map of ${city_name}'/>`;
-
-        // const lat = 55.7558;
-        // const lon = 37.6176;
-
-        // const mapUrl = `https://api.example.com/staticmap?center=${lat},${lon}&zoom=14&size=600x400&key=${googleKey}`;
-
-        // mapContainerEl.innerHTML = `<img src=${mapUrl} alt='Карта' />`;
-
-        // const placeholder =
-        //   'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#e0e0e0"/><text x="50%" y="50%" text-anchor="middle" fill="#666">Static Map Mock</text></svg>';
-        // mapContainerEl.innerHTML = placeholder;
+        getStaticMap(data, dataLocal);
       })
       .catch((error) => {
+        stateContainerEl.classList.add('hidden');
+        errorEl.classList.remove('hidden');
+        mapSectionEl.classList.add('hidden');
         console.log(`Error: ${error}`);
       });
   }
+}
+
+async function getGeo() {
+  const endpoints = [
+    'https://get.geojs.io/v1/ip/geo.json',
+    'https://ipapi.co/json/',
+    'https://ipwho.is/',
+  ];
+  for (const url of endpoints) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+      if (response.ok) return await response.json();
+    } catch (e) {
+      console.warn('Не удалось получить данные с', url, e);
+    }
+  }
+  throw new Error('Ни один гео-сервис не ответил');
+}
+
+function getStaticMap(data, dataLocal) {
+  //Карта
+  const lon = data.coord.lon;
+  const lat = data.coord.lat;
+
+  let lon_mark = data.coord.lon;
+  let lat_mark = data.coord.lat;
+
+  if (dataLocal) {
+    lon_mark = dataLocal.longitude;
+    lat_mark = dataLocal.latitude;
+  }
+
+  const size_x = 450;
+  const size_y = 450;
+  const size_z = 12;
+
+  const mapUrl =
+    `https://static-maps.yandex.ru/v1?` +
+    // `ll=37.620070,55.753630` +
+    `ll=${lon},${lat}` +
+    `&lang=ru_RU` +
+    //Размер карты
+    `&size=${size_x},${size_y}&z=${size_z}` +
+    //Метки
+    // `&pt=37.620070,55.753630` +
+    `&pt=${lon_mark},${lat_mark}` +
+    `,pmwtm1` +
+    //Ключ
+    `&apikey=${yandexKey}`;
+
+  mapContainerEl.innerHTML = `<img src=${mapUrl} alt='Карта' />`;
+
+  mapSectionEl.classList.remove('hidden');
+}
+
+function setControlPage(data) {
+  const currentDateTimeEl = document.querySelector('#currentDateTime');
+  const temperatureEl = document.querySelector('.temperature');
+  const weather_descriptionEl = document.querySelector('.weather-description');
+  const wind_speedEl = document.querySelector('.wind_speed');
+  const humidityEl = document.querySelector('.humidity');
+  const pressureEl = document.querySelector('.pressure');
+
+  currentDateTimeEl.textContent =
+    new Date().toLocaleTimeString() + ' - ' + new Date().toLocaleDateString();
+  temperatureEl.textContent = `${data.main.temp}°C`;
+  weather_descriptionEl.textContent = data.weather.description;
+  wind_speedEl.textContent = `${data.wind.speed} m/s`;
+  humidityEl.textContent = `${data.main.humidity} %`;
+  pressureEl.textContent = `${data.main.pressure} hPa`;
+
+  stateContainerEl.classList.add('hidden');
 }

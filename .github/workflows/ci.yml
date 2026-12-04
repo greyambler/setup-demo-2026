@@ -24,6 +24,7 @@ jobs:
         run: |
           cat > .env.local <<EOF
           VITE_API_KEY=${{ secrets.API_KEY }}
+          VITE_YANDEX_KEY=${{ secrets.MAP_KEY }}
           EOF
 
       - name: Build
