@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App - Examples</title>
+    <!-- Font Awesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <style>body{color:#2d3748;flex-direction:column;min-height:100vh;margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Open Sans,Helvetica Neue,sans-serif;line-height:1.6;display:flex}main{flex:1;width:100%;max-width:800px;margin:0 auto;padding:20px}h1.page-title{color:#2b6cb0;border-bottom:2px solid #e2e8f0;padding-bottom:10px}h2{color:#4a5568}.examples-list{padding:0;list-style-type:none}.examples-list li{background-color:#f7fafc;border-radius:5px;margin-bottom:15px;padding:15px;box-shadow:0 1px 3px #0000001a}.examples-list a{color:#2b6cb0;margin-bottom:5px;font-size:1.1rem;font-weight:500;text-decoration:none;display:inline-block}.examples-list a:hover{text-decoration:underline}.features-list li{margin-bottom:10px}p{color:#718096;margin:5px 0 0}</style>
+    <script type="module" crossorigin src="/setup-demo-2026/assets/index-uXULbtdF.js"></script>
+    <link rel="stylesheet" crossorigin href="/setup-demo-2026/assets/index-BO2RpiA1.css">
+  </head>
+
+  <body>
+    <div id="root">
+      <!-- Header -->
+      <header>
+        <div class="container header-container">
+          <h1>
+            <i class="fas fa-cloud-sun"></i>
+            Weather Forecast
+          </h1>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Search Form -->
+        <section class="search-section">
+          <div class="card">
+            <h2>Search for a city</h2>
+            <form id="cityForm">
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="cityInput"
+                  placeholder="Enter city name"
+                  aria-label="City name"
+                />
+                <button
+                  type="button"
+                  id="clearButton"
+                  class="clear-button"
+                  aria-label="Clear input"
+                >
+                  <i id="clearn_cityInput" class="fas fa-times-circle"></i>
+                </button>
+              </div>
+              <button type="submit" id="searchButton" class="btn-primary">Search</button>
+            </form>
+          </div>
+        </section>
+        <!-- Desktop layout container for main content and sidebar -->
+        <div class="desktop-container">
+          <!-- Main content - Weather and Map -->
+          <div class="main-content">
+            <!-- Weather Display -->
+            <section class="weather-section">
+              <div class="card">
+                <!-- Weather data container -->
+                <div id="weatherData">
+                  <div class="weather-header">
+                    <div>
+                      <h2 id="cityName">London, GB</h2>
+                      <p id="currentDateTime">Monday, April 29, 2025</p>
+                    </div>
+                    <div class="last-updated">
+                      <i class="fas fa-history"></i>
+                      <span id="lastUpdated">Updated just now</span>
+                    </div>
+                  </div>
+
+                  <div class="weather-content">
+                    <div class="current-weather">
+                      <div class="weather-primary">
+                        <div class="weather-icon">
+                          <img
+                            src="https://openweathermap.org/img/wn/04d@2x.png"
+                            alt="Weather condition"
+                          />
+                        </div>
+                        <div>
+                          <div class="temperature">15°C</div>
+                          <div class="weather-description">Broken Clouds</div>
+                        </div>
+                      </div>
+
+                      <div class="weather-details">
+                        <div class="weather-detail">
+                          <i class="fas fa-wind"></i>
+                          <div>
+                            <p>Wind</p>
+                            <p class="wind_speed">4.1 m/s</p>
+                          </div>
+                        </div>
+                        <div class="weather-detail">
+                          <i class="fas fa-tint"></i>
+                          <div>
+                            <p>Humidity</p>
+                            <p class="humidity">76%</p>
+                          </div>
+                        </div>
+                        <div class="weather-detail">
+                          <i class="fas fa-compress-alt"></i>
+                          <div>
+                            <p>Pressure</p>
+                            <p class="pressure">1015 hPa</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Loading state (initially hidden in this example) -->
+                <div id="spinner_div" class="state-container hidden">
+                  <div class="spinner" role="status" aria-label="loading">
+                    <span class="sr-only">Loading...</span>
+                  </div>
+                  <p>Loading weather data...</p>
+                </div>
+
+                <!-- Error state (initially hidden in this example) -->
+                <div id="error_div" class="state-container hidden">
+                  <div class="state-icon error">
+                    <i class="fas fa-exclamation-circle"></i>
+                  </div>
+                  <h3>Unable to fetch weather data</h3>
+                  <p>City not found. Please check the spelling and try again.</p>
+                  <button id="tryAgaunButton" class="btn-primary">Try Again</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Map Display -->
+            <section class="map-section hidden">
+              <div class="card">
+                <div class="section-header">
+                  <h2>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Location Map
+                  </h2>
+                </div>
+                <div class="map-container">
+                  <!-- Map image (Base64 placeholder) -->
+                  <img
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAGQCAYAAABWJQQ0AAAAAXNSR0IArs4c6QAAIABJREFUeF7t3Wm3JEXVBtDCCREQJ5wRQRRHcPj//0BFcECZVBxQcQLnEddz15v3zY7Oqsoa7ul7bu9cqz9oV2VE7BPNyqciI/Oeb37zm29tHAQIECBAgAABAgQIECgQuEcAKVDWBAECBAgQIECAAAECFwICiIlAgAABAgQIECBAgECZgABSRq0hAgQIECBAgAABAgQEEHOAAAECBAgQIECAAIEyAQGkjFpDBAgQIECAAAECBAgIIOYAAQIECBAgQIAAAQJlAgJIGbWGCBAgQIAAAQIECBAQQMwBAgQIECBAgAABAgTKBASQMmoNESBAgAABAgQIECAggJgDBAgQIECAAAECBAiUCQggZdQaIkCAAAECBAgQIEBAADEHCBAgQIAAAQIECBAoExBAyqg1RIAAAQIECBAgQICAAGIOECBAgAABAgQIECBQJiCAlFFriAABAgQIECBAgAABAcQcIECAAAECBAgQIECgTEAAKaPWEAECBAgQIECAAAECAog5QIAAAQIECBAgQIBAmYAAUkatIQIECBAgQIAAAQIEBBBzgAABAgQIECBAgACBMgEBpIxaQwQIECBAgAABAgQICCDmAAECBAgQIECAAAECZQICSBm1hggQIECAAAECBAgQEEDMAQIECBAgQIAAAQIEygQEkDJqDREgQIAAAQIECBAgIICYAwQIECBAgAABAgQIlAkIIGXUGiJAgAABAgQIECBAQAAxBwgQIECAAAECBAgQKBMQQMqoNUSAAAECBAgQIECAgABiDhAgQIAAAQIECBAgUCYggJRRa4gAAQIECBAgQIAAAQHEHCBAgAABAgQIECBAoExAACmj1hABAgQIECBAgAABAgKIOUCAAAECBAgQIECAQJmAAFJGrSECBAgQIECAAAECBAQQc4AAAQIECBAgQIAAgTIBAaSMWkMECBAgQIAAAQIECAgg5gABAgQIECBAgAABAmUCAkgZtYYIECBAgAABAgQIEBBAzAECBAgQIECAAAECBMoEBJAyag0RIECAAAECBAgQICCAmAMECBAgQIAAAQIECJQJCCBl1BoiQIAAAQIECBAgQEAAMQcIECBAgAABAgQIECgTEEDKqDVEgAABAgQIECBAgIAAYg4QIECAAAECBAgQIFAmIICUUWuIAAECBAgQIECAAAEBxBwgQIAAAQIECBAgQKBMQAApo9YQAQIECBAgQIAAAQICiDlAgAABAgQIECBAgECZgABSRq0hAgQIECBAgAABAgQEEHOAAAECBAgQIECAAIEyAQGkjFpDBAgQIECAAAECBAgIIOYAAQIECBAgQIAAAQJlAgJIGbWGCBAgQIAAAQIECBAQQMwBAgQIECBAgAABAgTKBASQMmoNESBAgAABAgQIECAggJgDBAgQIECAAAECBAiUCQggZdQaIkCAAAECBAgQIEBAADEHCBAgQIAAAQIECBAoExBAyqg1RIAAAQIECBAgQICAAGIOECBAgAABAgQIECBQJiCAlFFriAABAgQIECBAgAABAcQcIECAAAECBAgQIECgTEAAKaPWEAECBAgQIECAAAECAog5QIAAAQIECBAgQIBAmYAAUkatIQIECBAgQIAAAQIEBBBzgAABAgQIECBAgACBMgEBpIxaQwQIECBAgAABAgQICCDmAAECBAgQIECAAAECZQICSBm1hggQIECAAAECBAgQEEDMAQIECBAgQIAAAQIEygQEkDJqDREgQIAAAQIECBAgIICYAwQIECBAgAABAgQIlAkIIGXUGiJAgAABAgQIECBAQAAxBwgQIECAAAECBAgQKBMQQMqoNUSAAAECBAgQIECAgABiDhAgQIAAAQIECBAgUCYggJRRa4gAAQIECBAgQIAAAQHEHCBAgAABAgQIECBAoExAACmj1hABAgQIECBAgAABAgKIOUCAAAECBAgQIECAQJmAAFJGrSECBAgQIECAAAECBAQQc4AAAQIECBAgQIAAgTIBAaSMWkMECBAgQIAAAQIECAgg5gABAgQIECBAgAABAmUCAkgZtYYIECBAgAABAgQIEBBAzAECBAgQIECAAAECBMoEBJAyag0RIECAAAECBAgQICCAmAMECBAgQIAAAQIECJQJCCBl1BoiQIAAAQIECBAgQEAAMQcIECBAgAABAgQIECgTEEDKqDVEgAABAgQIECBAgIAAYg4QIECAAAECBAgQIFAmIICUUWuIAAECBAgQIECAAAEBxBwgQIAAAQIECBAgQKBMQAApo9YQAQIECBAgQIAAAQICiDlAgAABAgQIECBAgECZgABSRq0hAgQIECBAgAABAgQEEHOAAAECBAgQIECAAIEyAQGkjFpDBAgQIECAAAECBAgIIOYAAQIECBAgQIAAAQJlAgJIGbWGCBAgQIAAAQIECBAQQMwBAgQIECBAgAABAgTKBASQMmoNESBAgAABAgQIECAggJgDBAgQIECAAAECBAiUCQggZdQaIkCAAAECBAgQIEBAADEHCBAgQIAAAQIECBAoExBAyqg1RIAAAQIECBAgQICAAGIOECBAgAABAgQIECBQJiCAlFFriAABAgQIECBAgAABAcQcIECAAAECBAgQIECgTEAAKaPWEAECBAgQIECAAAECAog5QIAAAQIECBAgQIBAmYAAUkatIQIECBAgQIAAAQIEBBBzgAABAgQIECBAgACBMgEBpIxaQwQIECBAgAABAgQICCDmAAECBAgQIECAAAECZQICSBm1hggQIECAAAECBAgQEEDMAQIECBAgQIAAAQIEygQEkDJqDREgQIAAAQIECBAgIICYAwQIECBAgAABAgQIlAkIIGXUGiJAgAABAgQIECBAQAAxBwgQIECAAAECBAgQKBMQQMqoNUSAAAECBAgQIECAgABiDhAgQIAAAQIECBAgUCYggJRRa4gAAQIECBAgQIAAAQHEHCBAgAABAgQIECBAoExAACmj1hABAgQIECBAgAABAgKIOUCAAAECBAgQIECAQJmAAFJGrSECBAgQIECAAAECBAQQc4AAAQIECBAgQIAAgTIBAaSMWkMECBAgQIAAAQIECAgg5gABAgQIECBAgAABAmUCAkgZtYYIECBAgAABAgQIEBBAzAECBAgQIECAAAECBMoEBJAyag0RIECAAAECBAgQICCAmAMECBAgQIAAAQIECJQJCCBl1BoiQIAAAQIECBAgQEAAMQcIECBAgAABAgQIECgTEEDKqDVEgAABAgQIECBAgIAAYg4QIECAAAECBAgQIFAmIICUUWuIAAECBAgQIECAAAEBxBwgQIAAAQIECBAgQKBMQAApo9YQAQIECBAgQIAAAQICiDlAgAABAgQIECBAgECZgABSRq0hAgQIECBAgAABAgQEEHOAAAECBAgQIECAAIEyAQGkjFpDBAgQIECAAAECBAgIIOYAAQIECBAgQIAAAQJlAgJIGbWGCBAgQIAAAQIECBAQQMwBAgQIECBAgAABAgTKBASQMmoNESBAgAABAgQIECAggJgDBAgQIECAAAECBAiUCQggZdQaIkCAAAECBAgQIEBAADEHCBAgQIAAAQIECBAoExBAyqg1RIAAAQIECBAgQICAAGIOECBAgAABAgQIECBQJiCAlFFriAABAgQIECBAgAABAcQcIECAAAECBAgQIECgTEAAKaPWEAECBAgQIECAAAECAog5QIAAAQIECBAgQIBAmYAAUkatIQIECBAgQIAAAQIEBBBzgAABAgQIECBAgACBMgEBpIxaQwQIECBAgAABAgQICCDmAAECBAgQIECAAAECZQICSBm1hggQIECAAAECBAgQEEDMAQIECBAgQIAAAQIEygQEkDJqDREgQIAAAQIECBAgIICYAwQIECBAgAABAgQIlAkIIGXUGiJAgAABAgQIECBAQAAxBwgQIECAAAECBAgQKBMQQMqoNUSAAAECBAgQIECAgABiDhAgQIAAAQIECBAgUCYggJRRa4gAAQIECBAgQIAAAQHEHCBAgAABAgQIECBAoExAACmj1hABAgQIECBAgAABAgKIOUCAAAECBAgQIECAQJmAAFJGrSECBAgQIECAAAECBAQQc4AAAQIECBAgQIAAgTIBAaSMWkMECBAgQIAAAQIECAgg5gABAgQIECBAgAABAmUCAkgZtYYI3N0C7373uzfvfOc7D0J46623Nn/96183//3vfw/6XqcPv+1tb9vcf//9t3X5P//5z8XYjz3e8Y53bO67777bvv7Pf/5z849//OPY07b8XnznFm+88cbmX//6V8ux6DQBAgRugoAAchOqaAwEGgh87Wtf2+Ri+5gjQeTf//735re//e3ml7/85TGnuLbf+fCHP7x55JFHFvv3zDPPHB2+PvvZz27e+973LgaQ7373u9fW4yo69uUvf3lz7733Xp46c+i11167iqackwABAgRWCAggK5B8hACB0wVOCSDz1hNEXnnllc2f/vSn0zt1wBnuueeezfvf//7Lb+QX9HP0YVcA+cUvfrH51a9+dUAv//+jX//61zfp83hkBUQAEUCOmlS+RIAAgTMJCCBngnQaAgR2C5wrgEytPP/88yfdonRovd73vvdtPvOZz1x+LbeFZYXi1GNXAMmtUt/73vcObuKhhx7aPPHEE4vfE0A2F6toVkAOnla+QIAAgbMJCCBno3QiAgR2CYwBJLdVbduLkF/uc7tW/rz97W9fPG1WQp599tky9DsRQDK473znO5vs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9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gJruchmAAAKAklEQVQCSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gICSPsSGgABAgQIECBAgACBPgICSJ9a6SkBAgQIECBAgACB9gL/A0wMijGI898KAAAAAElFTkSuQmCC"
+                    alt="Map of London"
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Sidebar - Search History -->
+          <div class="sidebar">
+            <!-- Search History -->
+            <section class="history-section">
+              <div class="card">
+                <div class="section-header">
+                  <h2>
+                    <i class="fas fa-history"></i>
+                    Search History
+                  </h2>
+                </div>
+
+                <div class="history-container">
+                  <!-- History items list-->
+                  <!-- <div class="history-list">
+                  
+                  <div class="history-item">
+                    <div class="history-item-city">
+                      <div class="city-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                      </div>
+                      <div class="city-info">
+                        <h3>London, GB</h3>
+                        <p>Apr 29, 09:30 AM</p>
+                      </div>
+                    </div>
+                    <div class="history-item-weather">
+                      <p>15°C</p>
+                      <p>Broken Clouds</p>
+                    </div>
+                  </div>
+                </div> -->
+
+                  <div class="history-actions">
+                    <button class="btn-secondary">
+                      <i class="fas fa-trash-alt"></i>
+                      Clear History
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <div class="container">
+          <p>
+            Weather Forecast App &copy;
+          </p>
+          <p>Weather data provided by OpenWeatherMap</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
