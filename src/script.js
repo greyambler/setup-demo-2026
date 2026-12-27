@@ -1,6 +1,6 @@
-import { ApiGetGeo } from './api/ApiGetGeo';
-import { ApiGetStaticMap } from './api/ApiGetStaticMap';
-import { ApiGetWeather } from './api/ApiGetWeather';
+import { ApiGetGeo } from './api/ApiGetGeo/ApiGetGeo';
+import { ApiGetStaticMap } from './api/ApiGetStaticMap/ApiGetStaticMap';
+import { ApiGetWeather } from './api/ApiGetWeather/ApiGetWeather';
 const yandexKey = import.meta.env.VITE_MAP_KEY;
 
 const city_formEl = document.querySelector('#cityForm');

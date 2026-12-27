@@ -11,10 +11,12 @@
     "lint": "npx prettier --check . && npx eslint .",
     "lint:fix": "npx prettier --write . && npx eslint --fix .",
     "prepare": "husky",
-    "test": "npx vitest --dom"
+    "test": "npx vitest --dom",
+    "coverage": "vitest --dom run --coverage"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
