@@ -1,4 +1,7 @@
-const apiKey = import.meta.env.VITE_API_KEY;
+import { ApiGetGeo } from './api/ApiGetGeo/ApiGetGeo';
+import { ApiGetStaticMap } from './api/ApiGetStaticMap/ApiGetStaticMap';
+import { ApiGetWeather } from './api/ApiGetWeather/ApiGetWeather';
+import { deleteDataLocal, loadDataLocal, saveDataLocal } from './services/storage';
 const yandexKey = import.meta.env.VITE_MAP_KEY;
 
 const city_formEl = document.querySelector('#cityForm');
@@ -29,7 +32,8 @@ btn_try_agaun_buttoEl.addEventListener('click', (event) => {
 
 btn_secondaryEl.addEventListener('click', (event) => {
   event.preventDefault();
-  localStorage.removeItem('CITIES');
+
+  deleteDataLocal('CITIES');
   GetListHistory();
 });
 
@@ -72,7 +76,9 @@ function GetListHistory() {
       div.remove();
     });
   }
-  const cities = localStorage.getItem('CITIES');
+
+  const cities = loadDataLocal('CITIES');
+
   if (cities) {
     const cities_massiv = cities.split(',');
     let i = 0;
@@ -118,16 +124,17 @@ function GetListHistory() {
 function loadDataCity() {
   const city_name = input_city_inputEl.value.trim();
   city_nameEl.textContent = city_name;
-  const cities = localStorage.getItem('CITIES');
+  const cities = loadDataLocal('CITIES');
+
   if (city_name) {
     if (cities) {
       const cities_massiv = cities.split(',');
       if (!cities_massiv.find((s) => s === city_name)) {
         cities_massiv.push(city_name);
-        localStorage.setItem('CITIES', cities_massiv);
+        saveDataLocal('CITIES', cities_massiv);
       }
     } else {
-      localStorage.setItem('CITIES', city_name);
+      saveDataLocal('CITIES', city_name);
     }
   }
   state_containerEl.classList.remove('hidden');
@@ -137,8 +144,11 @@ function loadDataCity() {
 
 async function setWeatherLocationMap(city_name) {
   try {
-    let dataWeather = await getWeather(city_name);
+    let dataWeather = await ApiGetWeather(city_name);
+
     if (dataWeather) {
+      map_sectionEl.classList.add('hidden');
+
       //получение  погоды
       setControlPage(dataWeather);
       let localUser = {
@@ -147,7 +157,7 @@ async function setWeatherLocationMap(city_name) {
       };
 
       //получение гео позиции пользхователя.
-      let dataLocation = await getGeo();
+      let dataLocation = await ApiGetGeo();
       if (dataLocation) {
         localUser = {
           lon_mark: dataLocation.longitude,
@@ -156,83 +166,17 @@ async function setWeatherLocationMap(city_name) {
       }
 
       //Формирование карты.
-      getStaticMap(dataWeather, localUser);
+      map_containerEl.innerHTML = await ApiGetStaticMap(dataWeather, localUser);
+      if (yandexKey) map_sectionEl.classList.remove('hidden');
+      if (map_containerEl.innerHTML !== '') state_containerEl.classList.add('hidden');
     } else {
       setControlPage(undefined);
     }
   } catch (error) {
+    map_containerEl.innerHTML = '';
     console.log(error);
     setControlPage(undefined);
   }
-}
-
-async function getWeather(city_name) {
-  if (city_name) {
-    return fetch(
-      `https://api.openweathermap.org/data/2.5/weather?units=metric&q=${city_name}&appid=${apiKey}`,
-    ).then((response) => {
-      if (!response.ok) {
-        throw new Error('Ошибка HTTP: ' + response.status);
-      }
-      return response.json();
-    });
-  } else {
-    return undefined;
-  }
-}
-
-async function getGeo() {
-  const endpoints = [
-    'https://get.geojs.io/v1/ip/geo.json',
-    'https://ipapi.co/json',
-    'https://ipwho.is',
-  ];
-  return Promise.allSettled(endpoints.map((url) => fetch(url))).then(async (results) => {
-    const data1 = results[0].status === 'fulfilled' ? results[0].value : undefined;
-    const data2 = results[1].status === 'fulfilled' ? results[1].value : undefined;
-    const data3 = results[2].status === 'fulfilled' ? results[2].value : undefined;
-    // console.log('results', results);
-
-    if (data1) {
-      return data1.json();
-    } else if (data2) {
-      return data2.json();
-    } else if (data3) {
-      return data3.json();
-    } else {
-      console.log('Ни один гео-сервис не ответил');
-    }
-  });
-}
-
-function getStaticMap(data, dataLocal) {
-  //Карта
-  const lon = data.coord.lon;
-  const lat = data.coord.lat;
-
-  let lon_mark = dataLocal.lon_mark;
-  let lat_mark = dataLocal.lat_mark;
-
-  const size_x = 450;
-  const size_y = 450;
-  const size_z = 12;
-
-  const mapUrl =
-    `https://static-maps.yandex.ru/v1?` +
-    // `ll=37.620070,55.753630` +
-    `ll=${lon},${lat}` +
-    `&lang=ru_RU` +
-    //Размер карты
-    `&size=${size_x},${size_y}&z=${size_z}` +
-    //Метки
-    // `&pt=37.620070,55.753630` +
-    `&pt=${lon_mark},${lat_mark}` +
-    `,pmwtm1` +
-    //Ключ
-    `&apikey=${yandexKey}`;
-
-  map_containerEl.innerHTML = `<img src=${mapUrl} alt='Карта' />`;
-  if (yandexKey) map_sectionEl.classList.remove('hidden');
 }
 
 function setControlPage(data) {
@@ -264,6 +208,6 @@ function setControlPage(data) {
     pressureEl.textContent = `${data.main.pressure} hPa`;
 
     errorEl.classList.add('hidden');
-    state_containerEl.classList.add('hidden');
+    // state_containerEl.classList.add('hidden');
   }
 }
