@@ -1,6 +1,7 @@
 import { ApiGetGeo } from './api/ApiGetGeo/ApiGetGeo';
 import { ApiGetStaticMap } from './api/ApiGetStaticMap/ApiGetStaticMap';
 import { ApiGetWeather } from './api/ApiGetWeather/ApiGetWeather';
+import { deleteDataLocal, loadDataLocal, saveDataLocal } from './services/storage';
 const yandexKey = import.meta.env.VITE_MAP_KEY;
 
 const city_formEl = document.querySelector('#cityForm');
@@ -31,7 +32,8 @@ btn_try_agaun_buttoEl.addEventListener('click', (event) => {
 
 btn_secondaryEl.addEventListener('click', (event) => {
   event.preventDefault();
-  localStorage.removeItem('CITIES');
+
+  deleteDataLocal('CITIES');
   GetListHistory();
 });
 
@@ -74,7 +76,9 @@ function GetListHistory() {
       div.remove();
     });
   }
-  const cities = localStorage.getItem('CITIES');
+
+  const cities = loadDataLocal('CITIES');
+
   if (cities) {
     const cities_massiv = cities.split(',');
     let i = 0;
@@ -120,16 +124,17 @@ function GetListHistory() {
 function loadDataCity() {
   const city_name = input_city_inputEl.value.trim();
   city_nameEl.textContent = city_name;
-  const cities = localStorage.getItem('CITIES');
+  const cities = loadDataLocal('CITIES');
+
   if (city_name) {
     if (cities) {
       const cities_massiv = cities.split(',');
       if (!cities_massiv.find((s) => s === city_name)) {
         cities_massiv.push(city_name);
-        localStorage.setItem('CITIES', cities_massiv);
+        saveDataLocal('CITIES', cities_massiv);
       }
     } else {
-      localStorage.setItem('CITIES', city_name);
+      saveDataLocal('CITIES', city_name);
     }
   }
   state_containerEl.classList.remove('hidden');
