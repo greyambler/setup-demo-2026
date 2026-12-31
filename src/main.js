@@ -1,4 +1,4 @@
-import { EventBus } from './services/eventBus';
+import { EventBus } from './services/EventBus';
 import { CityInputForm } from './widgets';
 
 import { historyCard } from './widgets/HistoryCard/historyCard';
