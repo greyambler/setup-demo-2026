@@ -72,7 +72,6 @@ export class WeatherShowCard {
           </div>
           <h3>Unable to fetch weather data</h3>
           <p>City not found. Please check the spelling and try again.</p>
-          <button id="tryAgaunButton" class="btn-primary">Try Again</button>
         </div>
       </div>
     </section>
