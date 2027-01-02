@@ -31,9 +31,16 @@ export class MapCard {
       map_sectionEl.classList.add('hidden');
     });
 
-    this.#eventBus.on('WeatherShowCard:data', async (data) => {
-      getMap(data, this.#eventBus, this.#element);
-    });
+    // this.#eventBus.on('WeatherShowCard:data', (data) => {
+    //   getMap(data, this.#eventBus, this.#element);
+    // });
+
+    this.#eventBus.on('WeatherShowCard:data', (data) =>
+      getMap(data, this.#eventBus, this.#element).catch((error) => {
+        console.error('MapCard: failed to load map', error);
+        this.#element.querySelector('.map-section').classList.add('hidden');
+      }),
+    );
   }
 }
 
@@ -49,7 +56,7 @@ const getMap = async (data, eventBus, element) => {
 
   if (map !== '') {
     const isMapLoad = map !== '';
-    eventBus.emit('CityInputForm:map', isMapLoad);
+    eventBus.emit('MapCard:mapLoad', isMapLoad);
   }
   map_sectionEl.classList.remove('hidden');
 };

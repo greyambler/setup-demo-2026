@@ -62,7 +62,7 @@ export function historyCard(element, eventBus) {
           div_city_info.classList.add('city-info');
 
           const h3El = document.createElement('h3');
-          h3El.textContent = item; //'London, GB';
+          h3El.textContent = item; //'London';
 
           div_city_info.append(h3El);
 
@@ -70,12 +70,11 @@ export function historyCard(element, eventBus) {
           div_history_item_city.append(div_city_icon);
           div_history_item_city.append(div_city_info);
 
-          history_containerEl.prepend(div_history_item);
-
-          div_history_item.addEventListener('click', (event) => {
-            event.preventDefault();
-            eventBus.emit('historyCard:choosed', event.target.innerText);
+          div_history_item.addEventListener('click', () => {
+            eventBus.emit('historyCard:choosed', item);
           });
+
+          history_containerEl.prepend(div_history_item);
         }
       });
     }
